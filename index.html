@@ -90,16 +90,22 @@ summary:active{opacity:.76}
 @media(prefers-reduced-motion:reduce){.skills{overflow-x:auto;mask-image:none;-webkit-mask-image:none}.skill-line{animation:none}.skill-line ul[aria-hidden]{display:none}}
 
 .project-swipe{display:none}
+.project-role:before{content:' · '}
+.project-swipe:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 @media(max-width:680px){
   .project-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:9px}
   .project-heading h2{margin-bottom:0}
-  .project-swipe{display:inline;color:var(--gray);font:500 11px/1.3 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.03em}
-  .project-rail{display:grid;grid-auto-flow:column;grid-auto-columns:84%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;align-items:start;padding:2px 2px 6px;scroll-padding-inline:2px;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+  .project-swipe{display:inline-flex;align-items:center;min-height:44px;color:var(--gray);font:500 11px/1.3 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.03em}
+  .project-rail{display:grid;grid-auto-flow:column;grid-auto-columns:84%;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-behavior:smooth;overscroll-behavior-inline:contain;align-items:start;padding:2px 2px 6px;scroll-padding-inline:2px;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
   .project-rail details{min-width:0;scroll-snap-align:start;border:1px solid var(--rule);border-radius:16px;background:var(--paper);overflow:hidden}
   .project-rail summary{display:grid;grid-template-columns:minmax(0,1fr) 18px;gap:8px 10px;margin:0;padding:12px;border-radius:0}
   .project-rail summary:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
   .project-rail details p{padding:0 12px 13px;font-size:14px}
+  main .project-role:before{content:none}
+  .project-desc{display:block;text-wrap:pretty}
+  .project-role{display:block;margin-top:3px;color:var(--gray);font-size:12px}
   .project-rail small{font-size:13px;text-wrap:pretty}
+  @media(prefers-reduced-motion:reduce){.project-rail{scroll-behavior:auto}}
 }
 </style><div id="sky" aria-hidden="true"></div>
 <header><svg class="mark" viewBox="0 0 37 28" fill="currentColor"><path d="M0 2h12v5H9v14h3v5H0v-5h3V7H0zM15 2h6v5h4v5h4v5h2V2h6v24h-6v-4h-5v-5h-4v-5h-1v14h-6z"/></svg><div class="actions"><button id="lang">EN</button><button id="theme"></button></div></header>
@@ -173,16 +179,26 @@ themeIcon();selectTab(tab)
 function position(){let a=$('nav').children[tab];$('#bar').style.cssText='transform:translateX('+a.offsetLeft+'px);width:'+a.offsetWidth+'px'}
 function skillSection(){
 const lines=t([
-'LLM-интеграции|ИИ-агенты|MCP|Промпт-инжиниринг|Базы знаний для ИИ|Codex|AI-видео',
-'Python|JavaScript|REST API|WebSocket|Telegram Bot API|Telegram Mini Apps|Docker|Git и GitHub'
+'Интеграция LLM|Настройка агентов|Промпт-инжиниринг|Базы знаний|Автоматизация задач|Генерация видео',
+'Разработка ботов|Разработка Mini Apps|Интеграция API|Сбор котировок|Диагностика сети|Тестирование интерфейсов'
 ],[
-'LLM integration|AI agents|MCP|Prompt engineering|AI knowledge bases|Codex|AI video',
-'Python|JavaScript|REST APIs|WebSocket|Telegram Bot API|Telegram Mini Apps|Docker|Git and GitHub'
+'LLM integration|Agent setup|Prompt engineering|Knowledge bases|Task automation|Video generation',
+'Bot development|Mini app development|API integration|Market data collection|Network diagnostics|Interface testing'
 ])
 return '<h2 id="skill-label">'+t('Навыки','Skills')+'</h2><div class="skills" role="region" aria-labelledby="skill-label" tabindex="0">'+lines.map(line=>{
 const tags=line.split('|').map(v=>'<li>'+v+'</li>').join('')
 return '<div class="skill-line"><ul>'+tags+'</ul><ul aria-hidden="true">'+tags+'</ul></div>'
 }).join('')+'</div>'
+}
+function projectSubtitle(label){
+const [description,role]=label.split(' · ')
+return '<span class="project-desc">'+description+'</span>'+(role?'<span class="project-role">'+role+'</span>':'')
+}
+function browseProjects(){
+const rail=$('.project-rail'), card=rail.firstElementChild
+const end=rail.scrollWidth-rail.clientWidth
+const step=card.offsetWidth+parseFloat(getComputedStyle(rail).columnGap)
+rail.scrollTo({left:rail.scrollLeft>=end-4?0:Math.min(end,rail.scrollLeft+step),behavior:paused?'instant':'smooth'})
 }
 function selectTab(i){
 if(getComputedStyle($('nav')).position==='sticky' && $('nav').getBoundingClientRect().top<=1)window.scrollTo(0,document.querySelector('#intro').offsetTop+document.querySelector('#intro').offsetHeight+parseFloat(getComputedStyle($('nav')).marginTop))
@@ -190,7 +206,7 @@ tab=i
 document.querySelectorAll('nav button').forEach((a,j)=>a.setAttribute('aria-pressed',j===i));position()
 let projects=[
 ['RunoVPN',t('Собственная VPN-сеть · Основатель и тимлид','VPN service · Founder and team lead'),t('Запустил сервис с нуля. Рассчитал юнит-экономику и составил план развития продукта. Руковожу командой из 11 человек, в том числе четырьмя специалистами по соцсетям.','I launched the service, worked out the unit economics and built the product roadmap. I lead a team of 11, including four social media specialists.')],
-['ODYS Studio',t('AI-продакшен полного цикла · Основатель','Full-service AI production · Founder'),t('Отвечаю за стратегию студии и поиск клиентов. Для презентации офиса Remain в Amber Plaza я придумал концепцию и написал сценарий, а команда собрала ролик по материалам площадки.','I lead strategy and client outreach. For a video showcasing Remain’s office at Amber Plaza, I developed the concept and wrote the script. Our team produced the video using footage of the space.')],
+['ODYS Studio',t('AI-продакшен · Основатель','Full-service AI production · Founder'),t('Отвечаю за стратегию студии и поиск клиентов. Для презентации офиса Remain в Amber Plaza я придумал концепцию и написал сценарий, а команда собрала ролик по материалам площадки.','I lead strategy and client outreach. For a video showcasing Remain’s office at Amber Plaza, I developed the concept and wrote the script. Our team produced the video using footage of the space.')],
 ['HYDRA',t('Торговый бот · Polymarket','Trading bot · Polymarket'),t('Тестирую торговые стратегии на исторических данных и виртуальном счёте. Бот собирает котировки и моделирует сделки с учётом комиссий.','I test strategies on historical data and in paper trading. The bot collects quotes and simulates trades with fees included.')],
 ['FORTES Boost',t('Ускоритель мобильных игр · Telegram Mini App','Mobile game accelerator · Telegram Mini App'),t('Разработал мини-приложение, где игрок выбирает игру и сервер для подключения. Добавил управление подпиской и отдельного бота поддержки.','I built a mini app where players choose a game and server. I added subscription management and a dedicated support bot.')],
 ['TaskFox',t('Поиск задач в переписке Telegram · Product Owner','Task detection in Telegram chats · Product owner'),t('Определяю, какие функции делать в первую очередь. Описываю задачи для разработки и проверяю, как пользователь проходит каждый шаг.','I decide which features to build first, write requirements and test each step of the user journey.')],
@@ -206,8 +222,8 @@ let schools=t([['Лицей НИУ ВШЭ','Учусь в 10 классе. Бо�
 let rows=(arr,d)=>arr.map(([a,b])=>'<div class="row">'+(d?icon(d):'')+'<div><strong>'+a+'</strong><small>'+b+'</small></div></div>').join('')
 let h=s=>'<h2>'+s+'</h2>',html=''
 if(i<2){
-const cards=projects.slice(0,i?projects.length:3).map(([a,b,z],j)=>'<details><summary><span class="info"><strong>'+a+brand(j)+'</strong><small>'+b+'</small></span>'+icon('M5 12h14M12 5v14','plus')+'</summary><p>'+z+'</p></details>').join('')
-html+=i?h(t('Проекты','Projects'))+cards:'<div class="project-heading"><h2 id="featured-projects">'+t('Проекты','Projects')+'</h2><span class="project-swipe" aria-hidden="true">'+t('Листай →','Swipe →')+'</span></div><div class="project-rail" role="region" aria-labelledby="featured-projects">'+cards+'</div>'
+const cards=projects.slice(0,i?projects.length:3).map(([a,b,z],j)=>'<details><summary><span class="info"><strong>'+a+brand(j)+'</strong><small>'+projectSubtitle(b)+'</small></span>'+icon('M5 12h14M12 5v14','plus')+'</summary><p>'+z+'</p></details>').join('')
+html+=i?h(t('Проекты','Projects'))+cards:'<div class="project-heading"><h2 id="featured-projects">'+t('Проекты','Projects')+'</h2><button type="button" class="project-swipe" onclick="browseProjects()" aria-label="'+t('Листать проекты','Browse projects')+'">'+t('Листай →','Swipe →')+'</button></div><div class="project-rail" role="region" aria-labelledby="featured-projects">'+cards+'</div>'
 }
 if(!i)html+='<button style="color:var(--blue);font-size:15px;margin-top:8px" onclick="selectTab(1);document.querySelector(\'nav\').scrollIntoView()">'+t('Все 8 проектов →','All 8 projects →')+'</button>'
 if(!i||i===3)html+=skillSection()
