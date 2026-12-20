@@ -89,15 +89,14 @@ summary:active{opacity:.76}
 .skills:active .skill-line,.skills:focus-visible .skill-line{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.skills{overflow-x:auto;mask-image:none;-webkit-mask-image:none}.skill-line{animation:none}.skill-line ul[aria-hidden]{display:none}}
 
-.project-swipe{display:none}
 .project-role:before{content:' · '}
-.project-swipe:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
 @media(max-width:680px){
   .project-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:9px}
   .project-heading h2{margin-bottom:0}
-  .project-swipe{display:inline-flex;align-items:center;min-height:44px;color:var(--gray);font:500 11px/1.3 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.03em}
-  .project-rail{display:grid;grid-auto-flow:column;grid-template-columns:repeat(3,84%) calc(16% - 10px);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-inline:contain;align-items:start;padding:2px 2px 6px;scroll-padding-inline:2px;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
-  .project-rail::after{content:"";pointer-events:none}
+
+  .project-rail{display:grid;grid-auto-flow:column;grid-template-columns:repeat(2,84%) 100%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-inline:contain;align-items:start;padding:2px 2px 6px;scroll-padding-inline:2px;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+
   .project-rail details{min-width:0;scroll-snap-align:start;border:1px solid var(--rule);border-radius:16px;background:var(--paper);overflow:hidden}
   .project-rail summary{display:grid;grid-template-columns:minmax(0,1fr) 18px;gap:8px 10px;margin:0;padding:12px;border-radius:0}
   .project-rail summary:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
@@ -195,13 +194,6 @@ function projectSubtitle(label){
 const [description,role]=label.split(' · ')
 return '<span class="project-desc">'+description+'</span>'+(role?'<span class="project-role">'+role+'</span>':'')
 }
-function browseProjects(){
-const rail=$('.project-rail'), card=rail.firstElementChild
-const cards=[...rail.children], first=card.offsetLeft
-const offsets=cards.map(item=>item.offsetLeft-first)
-const current=offsets.reduce((best,x,i)=>Math.abs(x-rail.scrollLeft)<Math.abs(offsets[best]-rail.scrollLeft)?i:best,0)
-rail.scrollTo({left:offsets[(current+1)%offsets.length],behavior:paused?'instant':'smooth'})
-}
 function selectTab(i){
 if(getComputedStyle($('nav')).position==='sticky' && $('nav').getBoundingClientRect().top<=1)window.scrollTo(0,document.querySelector('#intro').offsetTop+document.querySelector('#intro').offsetHeight+parseFloat(getComputedStyle($('nav')).marginTop))
 tab=i
@@ -225,7 +217,7 @@ let rows=(arr,d)=>arr.map(([a,b])=>'<div class="row">'+(d?icon(d):'')+'<div><str
 let h=s=>'<h2>'+s+'</h2>',html=''
 if(i<2){
 const cards=projects.slice(0,i?projects.length:3).map(([a,b,z],j)=>'<details><summary><span class="info"><strong>'+a+brand(j)+'</strong><small>'+projectSubtitle(b)+'</small></span>'+icon('M5 12h14M12 5v14','plus')+'</summary><p>'+z+'</p></details>').join('')
-html+=i?h(t('Проекты','Projects'))+cards:'<div class="project-heading"><h2 id="featured-projects">'+t('Проекты','Projects')+'</h2><button type="button" class="project-swipe" onclick="browseProjects()" aria-label="'+t('Листать проекты','Browse projects')+'">'+t('Листай →','Swipe →')+'</button></div><div class="project-rail" role="region" aria-labelledby="featured-projects">'+cards+'</div>'
+html+=i?h(t('Проекты','Projects'))+cards:'<div class="project-heading"><h2 id="featured-projects">'+t('Проекты','Projects')+'</h2></div><div class="project-rail" role="region" aria-labelledby="featured-projects">'+cards+'</div>'
 }
 if(!i)html+='<button style="color:var(--blue);font-size:15px;margin-top:8px" onclick="selectTab(1);document.querySelector(\'nav\').scrollIntoView()">'+t('Все 8 проектов →','All 8 projects →')+'</button>'
 if(!i||i===3)html+=skillSection()
