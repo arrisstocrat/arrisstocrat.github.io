@@ -173,11 +173,11 @@ themeIcon();selectTab(tab)
 function position(){let a=$('nav').children[tab];$('#bar').style.cssText='transform:translateX('+a.offsetLeft+'px);width:'+a.offsetWidth+'px'}
 function skillSection(){
 const lines=t([
-'Юнит-экономика подписок|Цены и тарифы|Прототипы в Figma|Финмодели для кейсов|Концепции роликов|Написание сценариев|AI-видеопродакшен|Автоматизация продаж',
-'Telegram-боты|Telegram Mini Apps|Оплата в Stars|Тестирование VPN-маршрутов|Замеры пинга и потерь|WebSocket-стакан|Бэктесты с комиссиями|Симуляция сделок'
+'LLM-интеграции|ИИ-агенты|MCP|Промпт-инжиниринг|Базы знаний для ИИ|Codex|AI-видео',
+'Python|JavaScript|REST API|WebSocket|Telegram Bot API|Telegram Mini Apps|Docker|Git и GitHub'
 ],[
-'Subscription unit economics|Pricing and plans|Figma prototyping|Financial models for cases|Creative concepts|Scriptwriting|AI video production|Sales automation',
-'Telegram bots|Telegram Mini Apps|Stars payments|VPN route testing|Latency and packet loss|WebSocket order books|Backtesting with fees|Trade simulation'
+'LLM integration|AI agents|MCP|Prompt engineering|AI knowledge bases|Codex|AI video',
+'Python|JavaScript|REST APIs|WebSocket|Telegram Bot API|Telegram Mini Apps|Docker|Git and GitHub'
 ])
 return '<h2 id="skill-label">'+t('Навыки','Skills')+'</h2><div class="skills" role="region" aria-labelledby="skill-label" tabindex="0">'+lines.map(line=>{
 const tags=line.split('|').map(v=>'<li>'+v+'</li>').join('')
