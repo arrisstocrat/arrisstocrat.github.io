@@ -215,6 +215,7 @@ themeIcon();selectTab(tab)
 function position(){let a=$('nav').children[tab];$('#bar').style.cssText='transform:translateX('+a.offsetLeft+'px);width:'+a.offsetWidth+'px'}
 function pixelMark(key){
 const shapes={
+education:'M1 2h4v1h2V2h4v7H7v1H5V9H1zm2 2v3h2V4zm4 0v3h2V4z',
 projects:'M1 3h4V2h3v2h3v6H1zm2 3v2h6V6z',
 skills:'M5 1h2v3h3v2H7v3H5V6H2V4h3zm4 7h2v2H9z',
 awards:'M3 1h6v1h2v4H9v2H7v2h2v1H3v-1h2V8H3V6H1V2h2zm0 2H2v2h1zm6 0v2h1V3z'
@@ -280,7 +281,7 @@ html+=i?h(t('Проекты','Projects'),'projects')+projectCatalog(projects):'<
 if(!i)html+='<button style="color:var(--blue);font-size:15px;margin-top:8px" onclick="selectTab(1);document.querySelector(\'nav\').scrollIntoView()">'+t('Все 8 проектов →','All 8 projects →')+'</button>'
 if(!i)html+=skillSection()
 if(!i||i===2)html+=h(t('Достижения','Achievements'),'awards')+rows(awards,award)
-if(!i)html+=h(t('Образование','Education'))+rows(schools,book)
+if(!i)html+=h(t('Образование','Education'),'education')+rows(schools,book)
 $('main').innerHTML=html;if(!paused)$('main').animate([{opacity:.3,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.22,1,.36,1)'})
 }
 const projectAnimations=new WeakMap()
