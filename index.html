@@ -79,9 +79,9 @@ button,summary,a{-webkit-tap-highlight-color:transparent}
 summary:active{opacity:.76}
 
 .skills{display:grid;gap:8px;overflow:hidden;padding:4px 0;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.skill-line{display:flex;width:max-content;animation:travel 69s linear infinite}
-.skill-line:nth-child(2){animation-direction:reverse;animation-duration:62s}
-.skill-line:last-child{animation-duration:65s}
+.skill-line{display:flex;width:max-content;animation:travel 56s linear infinite}
+.skill-line:nth-child(2){animation-direction:reverse;animation-duration:54s}
+
 .skill-line ul{display:flex;list-style:none;padding:0 8px 0 0;margin:0;gap:8px}
 .skill-line li{font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;border:1px solid var(--rule);background:var(--paper);padding:6px 13px;border-radius:30px}
 @keyframes travel{to{transform:translateX(-50%)}}
@@ -160,13 +160,11 @@ themeIcon();selectTab(tab)
 function position(){let a=$('nav').children[tab];$('#bar').style.cssText='transform:translateX('+a.offsetLeft+'px);width:'+a.offsetWidth+'px'}
 function skillSection(){
 const lines=t([
-'ИИ-агенты|Промпт-инжиниринг|Автоматизация процессов|Контекст для LLM|Базы знаний|MCP|Telegram-боты|Mini Apps|API-интеграции|GitHub Pages|Тестирование интерфейсов|Web-анимация|Адаптивная вёрстка|Мониторинг сервисов|VPN-маршрутизация',
-'Юнит-экономика|Бэктестинг|Анализ рынков|Финансовое моделирование|Бизнес-кейсы|Ценообразование|Анализ конкурентов|Оценка рисков|Алготрейдинг|Анализ ликвидности|Проверка гипотез|Продуктовые метрики|Удержание пользователей|Реферальные программы|Модели монетизации',
-'Управление командой|AI-видео|Прототипирование|Переговоры|Пользовательские сценарии|Подбор команды|Планирование проектов|Приоритизация функций|Питчинг|Позиционирование|SMM|Продажи|Сценарии роликов|Видеомонтаж|Работа со звуком'
+'ИИ-агенты|Промпт-инжиниринг|Базы знаний|MCP|Telegram-боты|Mini Apps|API-интеграции|Автоматизация процессов|Прототипирование|Веб-анимация|AI-видео|Монтаж|Сценарии роликов',
+'Юнит-экономика|Бэктестинг|Анализ рынков|Финансовое моделирование|Алготрейдинг|Бизнес-кейсы|Проверка гипотез|Удержание пользователей|Ценообразование|Управление командой|Переговоры|Питчинг|SMM'
 ],[
-'AI agents|Prompt engineering|Workflow automation|Context engineering|Knowledge bases|MCP|Telegram bots|Mini Apps|API integration|GitHub Pages|UI testing|Web animation|Responsive design|Service monitoring|VPN routing',
-'Unit economics|Backtesting|Market research|Financial modelling|Case solving|Pricing|Competitor analysis|Risk assessment|Algorithmic trading|Liquidity analysis|Hypothesis testing|Product metrics|User retention|Referral programmes|Monetisation models',
-'Team leadership|AI video generation|Prototyping|Negotiation|User flows|Recruiting|Project planning|Feature prioritisation|Pitching|Brand positioning|Social media marketing|Sales|Scriptwriting|Video editing|Audio mixing'
+'AI agents|Prompt engineering|Knowledge bases|MCP|Telegram bots|Mini Apps|API integration|Workflow automation|Prototyping|Web animation|AI video generation|Video editing|Scriptwriting',
+'Unit economics|Backtesting|Market research|Financial modelling|Algorithmic trading|Case solving|Hypothesis testing|User retention|Pricing|Team leadership|Negotiation|Pitching|SMM'
 ])
 return '<h2 id="skill-label">'+t('Навыки','Skills')+'</h2><div class="skills" role="region" aria-labelledby="skill-label" tabindex="0">'+lines.map(line=>{
 const tags=line.split('|').map(v=>'<li>'+v+'</li>').join('')
