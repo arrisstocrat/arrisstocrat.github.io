@@ -195,7 +195,7 @@ document.title=name;document.documentElement.lang=t('ru','en');$('h1').textConte
 $('#lang').textContent=t('EN','RU')
 $('#mail').innerHTML=icon('M3 5h18v14H3zM3 6l9 7 9-7');$('#mail').title=t('Написать на почту','Email me');$('#mail').setAttribute('aria-label',$('#mail').title)
 $('#intro').textContent=t('Учусь в Лицее НИУ ВШЭ, развиваю RunoVPN и AI-студию ODYS. Строю большие системы с помощью ИИ-агентов. Интересуюсь экономикой и финансами.','I study at HSE Lyceum, lead RunoVPN and run ODYS, an AI production studio. I build large-scale systems with AI agents. I’m interested in economics and finance.')
-let labels=t(['Обзор','Проекты','Достижения','Обо мне'],['Overview','Projects','Achievements','About me'])
+let labels=t(['Обзор','Проекты','Достижения'],['Overview','Projects','Achievements'])
 $('nav').innerHTML=labels.map((v,i)=>'<button onclick="selectTab('+i+')">'+v+'</button>').join('')+'<i id="bar"></i>'
 themeIcon();selectTab(tab)
 }
@@ -257,10 +257,9 @@ const cards=projects.slice(0,i?projects.length:3).map(([a,b,z],j)=>'<details><su
 html+=i?h(t('Проекты','Projects'))+projectCatalog(projects):'<div class="project-heading"><h2 id="featured-projects">'+t('Проекты','Projects')+'</h2></div><div class="project-rail" role="region" aria-labelledby="featured-projects">'+cards+'</div>'
 }
 if(!i)html+='<button style="color:var(--blue);font-size:15px;margin-top:8px" onclick="selectTab(1);document.querySelector(\'nav\').scrollIntoView()">'+t('Все 8 проектов →','All 8 projects →')+'</button>'
-if(!i||i===3)html+=skillSection()
+if(!i)html+=skillSection()
 if(!i||i===2)html+=h(t('Достижения','Achievements'))+rows(awards,award)
-if(!i||i===3)html+=h(t('Образование','Education'))+rows(schools,book)
-if(i===3)html+=h(t('Вне учёбы','Outside school'))+rows(t([['Бизнес и технологии','Люблю разбирать рынки и бизнес-модели, решать продуктовые кейсы и пробовать новые инструменты ИИ.'],['Спорт','Шесть лет занимался плаванием, пять лет ходил в тир. Сейчас тренируюсь в зале.'],['Свободное время','Люблю кино, музыку и вечеринки. Играю в спортивное «Что? Где? Когда?».'],['550 000 просмотров','Столько набрали мои публикации в Threads за три дня.']],[['Business and technology','I enjoy analysing markets and business models, solving product cases and testing new AI tools.'],['Sport','I spent six years swimming and five years practising at a shooting range. These days I go to the gym.'],['Free time','I enjoy films, music, parties and competitive quiz games.'],['550,000 views','That’s how many views my Threads posts received in three days.']]))
+if(!i)html+=h(t('Образование','Education'))+rows(schools,book)
 $('main').innerHTML=html;if(!paused)$('main').animate([{opacity:.3,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.22,1,.36,1)'})
 }
 function themeIcon(){document.querySelector('meta[name="theme-color"]').content=night?'#101217':'#ffffff';let a=$('#theme');a.innerHTML=icon(night?'M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1':'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z');a.title=night?t('Светлая тема','Light mode'):t('Тёмная тема','Dark mode');a.setAttribute('aria-label',a.title)}
