@@ -120,6 +120,28 @@ summary:active{opacity:.76}
   .city-story b{display:block;font-size:14px;font-weight:650}
   .city-story p{font-size:13px;line-height:1.45;color:var(--gray);margin-top:2px}
 }
+
+.project-catalog{display:grid;gap:17px}
+.catalog-group h3{margin:0 0 7px;font:550 12px/1.3 ui-monospace,monospace;color:var(--gray);letter-spacing:.04em}
+.catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
+.catalog-card{border:1px solid var(--rule);border-radius:14px;min-width:0;background:var(--paper)}
+.catalog-card summary{margin:0;padding:13px 12px;gap:10px}
+.catalog-card summary:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+.catalog-card .info{min-width:0}
+.catalog-card small{font-size:13px}
+.catalog-card .project-role{display:block;color:var(--gray);margin-top:2px;font-size:12px}
+.catalog-card .project-role:before{content:none}
+.catalog-card p{padding:0 13px 13px 44px;font-size:14px}
+.catalog-card[open] p{animation:catalog-reveal .18s ease-out both}
+.catalog-index{align-self:flex-start;flex:none;margin-top:3px;color:var(--gray);font:500 11px/1.45 ui-monospace,monospace}
+.catalog-outcome{display:block;color:var(--ink);font:500 13px/1.4 system-ui;margin-top:6px}
+.catalog-feature{background:var(--soft)}
+.catalog-feature summary{padding:16px 13px}
+.catalog-feature strong{font-size:21px}
+.catalog-feature .catalog-index{color:var(--blue)}
+@keyframes catalog-reveal{from{opacity:.35;transform:translateY(-3px)}to{opacity:1;transform:none}}
+@media(max-width:680px){.catalog-grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.catalog-card[open] p{animation:none}}
 </style><div id="sky" aria-hidden="true"></div>
 <header><svg class="mark" viewBox="0 0 37 28" fill="currentColor"><path d="M0 2h12v5H9v14h3v5H0v-5h3V7H0zM15 2h6v5h4v5h4v5h2V2h6v24h-6v-4h-5v-5h-4v-5h-1v14h-6z"/></svg><div class="actions"><button id="lang">EN</button><button id="theme"></button></div></header>
 <div class="scene"><canvas width="400" height="100" aria-hidden="true"></canvas><button type="button" class="city-mark" style="--x:23%;--y:56%" aria-label="RunoVPN" aria-controls="city-story" aria-expanded="false"><span aria-hidden="true">+</span></button><button type="button" class="city-mark" style="--x:54%;--y:48%" aria-label="ODYS Studio" aria-controls="city-story" aria-expanded="false"><span aria-hidden="true">+</span></button><button type="button" class="city-mark" style="--x:80%;--y:62%" aria-label="HYDRA" aria-controls="city-story" aria-expanded="false"><span aria-hidden="true">+</span></button></div><div id="city-story" class="city-story" aria-live="polite" hidden><b></b><p></p></div>
@@ -240,6 +262,20 @@ function projectSubtitle(label){
 const [description,role]=label.split(' · ')
 return '<span class="project-desc">'+description+'</span>'+(role?'<span class="project-role">'+role+'</span>':'')
 }
+function projectCatalog(projects){
+const sections=t(['Сервисы','Студия и исследования','Кейсы'],['Services','Studio & research','Case studies'])
+const outcomes=t([
+'Запустил сервис с нуля и рассчитал юнит-экономику.','Концепция и сценарий ролика Remain.','Симуляция сделок с учётом комиссий.','Мини-приложение с подпиской и ботом поддержки.','Превращает переписку в задачи.','Автоматизировал продажу цифровых товаров.','Предложил концепцию продукта для Сбера.','Спроектировали модель университета будущего.'
+],[
+'Launched the service and worked out the unit economics.','Concept and script for a Remain video.','Trade simulation with fees included.','Mini app with subscriptions and a support bot.','Turns chat messages into tasks.','Automated digital goods sales.','Proposed a product concept for Sber.','Designed a model for a university of the future.'
+])
+let k=0
+const card=(j,featured=false)=>{
+const [name,subtitle,description]=projects[j]
+return '<details class="catalog-card'+(featured?' catalog-feature':'')+'"><summary><span class="catalog-index" aria-hidden="true">'+String(++k).padStart(2,'0')+'</span><span class="info"><strong>'+name+brand(j)+'</strong><small>'+projectSubtitle(subtitle)+'</small><span class="catalog-outcome">'+outcomes[j]+'</span></span>'+icon('M5 12h14M12 5v14','plus')+'</summary><p>'+description+'</p></details>'
+}
+return '<div class="project-catalog">'+card(0,true)+[[3,4,5],[1,2],[6,7]].map((ids,index)=>'<section class="catalog-group"><h3>'+sections[index]+'</h3><div class="catalog-grid">'+ids.map(j=>card(j)).join('')+'</div></section>').join('')+'</div>'
+}
 function selectTab(i){
 if(getComputedStyle($('nav')).position==='sticky' && $('nav').getBoundingClientRect().top<=1)window.scrollTo(0,document.querySelector('#intro').offsetTop+document.querySelector('#intro').offsetHeight+parseFloat(getComputedStyle($('nav')).marginTop))
 tab=i
@@ -263,7 +299,7 @@ let rows=(arr,d)=>arr.map(([a,b])=>'<div class="row">'+(d?icon(d):'')+'<div><str
 let h=s=>'<h2>'+s+'</h2>',html=''
 if(i<2){
 const cards=projects.slice(0,i?projects.length:3).map(([a,b,z],j)=>'<details><summary><span class="info"><strong>'+a+brand(j)+'</strong><small>'+projectSubtitle(b)+'</small></span>'+icon('M5 12h14M12 5v14','plus')+'</summary><p>'+z+'</p></details>').join('')
-html+=i?h(t('Проекты','Projects'))+cards:'<div class="project-heading"><h2 id="featured-projects">'+t('Проекты','Projects')+'</h2></div><div class="project-rail" role="region" aria-labelledby="featured-projects">'+cards+'</div>'
+html+=i?h(t('Проекты','Projects'))+projectCatalog(projects):'<div class="project-heading"><h2 id="featured-projects">'+t('Проекты','Projects')+'</h2></div><div class="project-rail" role="region" aria-labelledby="featured-projects">'+cards+'</div>'
 }
 if(!i)html+='<button style="color:var(--blue);font-size:15px;margin-top:8px" onclick="selectTab(1);document.querySelector(\'nav\').scrollIntoView()">'+t('Все 8 проектов →','All 8 projects →')+'</button>'
 if(!i||i===3)html+=skillSection()
