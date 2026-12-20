@@ -96,7 +96,8 @@ summary:active{opacity:.76}
   .project-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:9px}
   .project-heading h2{margin-bottom:0}
   .project-swipe{display:inline-flex;align-items:center;min-height:44px;color:var(--gray);font:500 11px/1.3 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.03em}
-  .project-rail{display:grid;grid-auto-flow:column;grid-auto-columns:84%;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-behavior:smooth;overscroll-behavior-inline:contain;align-items:start;padding:2px 2px 6px;scroll-padding-inline:2px;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+  .project-rail{display:grid;grid-auto-flow:column;grid-template-columns:repeat(3,84%) calc(16% - 10px);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-inline:contain;align-items:start;padding:2px 2px 6px;scroll-padding-inline:2px;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+  .project-rail::after{content:"";pointer-events:none}
   .project-rail details{min-width:0;scroll-snap-align:start;border:1px solid var(--rule);border-radius:16px;background:var(--paper);overflow:hidden}
   .project-rail summary{display:grid;grid-template-columns:minmax(0,1fr) 18px;gap:8px 10px;margin:0;padding:12px;border-radius:0}
   .project-rail summary:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
@@ -196,9 +197,10 @@ return '<span class="project-desc">'+description+'</span>'+(role?'<span class="p
 }
 function browseProjects(){
 const rail=$('.project-rail'), card=rail.firstElementChild
-const end=rail.scrollWidth-rail.clientWidth
-const step=card.offsetWidth+parseFloat(getComputedStyle(rail).columnGap)
-rail.scrollTo({left:rail.scrollLeft>=end-4?0:Math.min(end,rail.scrollLeft+step),behavior:paused?'instant':'smooth'})
+const cards=[...rail.children], first=card.offsetLeft
+const offsets=cards.map(item=>item.offsetLeft-first)
+const current=offsets.reduce((best,x,i)=>Math.abs(x-rail.scrollLeft)<Math.abs(offsets[best]-rail.scrollLeft)?i:best,0)
+rail.scrollTo({left:offsets[(current+1)%offsets.length],behavior:paused?'instant':'smooth'})
 }
 function selectTab(i){
 if(getComputedStyle($('nav')).position==='sticky' && $('nav').getBoundingClientRect().top<=1)window.scrollTo(0,document.querySelector('#intro').offsetTop+document.querySelector('#intro').offsetHeight+parseFloat(getComputedStyle($('nav')).marginTop))
