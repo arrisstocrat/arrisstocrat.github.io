@@ -145,6 +145,10 @@ h2 .pixel-mark{display:inline-block;width:.78em;height:.78em;color:var(--blue);m
 .project-links a:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:3px}
 @media(hover:hover){.project-links a:hover{text-decoration:underline;text-underline-offset:3px}}
 .catalog-grid .project-links{display:flex;margin:5px 0 0}
+@media(min-width:681px){
+.catalog-grid .info{display:flex;flex-direction:column;align-items:flex-start;min-height:var(--row-height,0)}
+.catalog-grid .project-links{margin-top:auto;padding-top:5px}
+}
 @media(max-width:680px){.project-links,.catalog-grid .project-links{display:flex;gap:0 14px;margin:6px 0 -6px}
 .project-links a{min-height:38px}}
 @media(min-width:960px){
@@ -341,9 +345,25 @@ if(i===2)html+=h(t('Достижения','Achievements'),'awards')+rows(awards,
 if(i===2)html+=h(t('Образование','Education'),'education')+rows(schools,book)
 
 $('main').innerHTML=html
+if(i===1)alignCatalog()
 if(!i)$('.more-awards').onclick=()=>{selectTab(2);$('nav').scrollIntoView();$('nav button[aria-pressed=true]').focus({preventScroll:true})}
 if(!paused)$('main').animate([{opacity:.3,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.22,1,.36,1)'})
 }
+// Measure only summaries so opening a project never stretches its neighbours.
+function alignCatalog(){
+const infos=[...document.querySelectorAll('.catalog-grid .info')]
+for(const info of infos)info.style.removeProperty('--row-height')
+if(!infos.length||!matchMedia('(min-width:681px)').matches)return
+const rows=new Map()
+for(const info of infos){
+const top=info.closest('details').getBoundingClientRect().top
+if(!rows.has(top))rows.set(top,[])
+rows.get(top).push(info)
+}
+const heights=[...rows.values()].filter(row=>row.length>1).map(row=>[row,Math.ceil(Math.max(...row.map(info=>info.getBoundingClientRect().height)))])
+for(const [row,height] of heights)for(const info of row)info.style.setProperty('--row-height',height+'px')
+}
+addEventListener('resize',alignCatalog)
 const projectAnimations=new WeakMap()
 $('main').addEventListener('click',event=>{
 if(event.target.closest('a'))return
