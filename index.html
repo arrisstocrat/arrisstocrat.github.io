@@ -108,21 +108,7 @@ summary:active{opacity:.76}
 .project-catalog{display:grid;gap:17px}
 .catalog-group h3{margin:0 0 7px;font:550 12px/1.3 ui-monospace,monospace;color:var(--gray);letter-spacing:.04em}
 .catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
- .catalog-card{
- --tint:#559aef;--gray:#505e71;--blue:#065fae;
- border:1px solid color-mix(in srgb,var(--tint) 26%,var(--paper));border-radius:14px;min-width:0;
- background:linear-gradient(115deg,color-mix(in srgb,var(--tint) 8%,var(--paper)),color-mix(in srgb,var(--tint) 18%,var(--paper)));
- color:var(--ink)
-}
-.dark .catalog-card{--gray:#bcc8db;--blue:#89cbff}
-.catalog-grid .catalog-card:nth-child(2){--tint:#9b84ee}
-.catalog-grid .catalog-card:nth-child(3){--tint:#ffac78}
-.catalog-group:nth-of-type(2) .catalog-card:first-child{--tint:#eb88aa}
-.catalog-group:nth-of-type(2) .catalog-card:last-child{--tint:#46b7c3}
-.catalog-group:last-child .catalog-card:first-child{--tint:#57bd90}
-.catalog-group:last-child .catalog-card:last-child{--tint:#819df7}
-.catalog-card[open]{border-color:var(--tint)}
-.catalog-card .catalog-index{color:color-mix(in srgb,var(--tint) 58%,var(--ink))}
+.catalog-card{border:1px solid var(--rule);border-radius:14px;min-width:0;background:var(--paper)}
 .catalog-card summary{margin:0;padding:13px 12px;gap:10px}
 .catalog-card summary:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
 .catalog-card .info{min-width:0}
@@ -133,20 +119,7 @@ summary:active{opacity:.76}
 
 .catalog-index{align-self:flex-start;flex:none;margin-top:3px;color:var(--gray);font:500 11px/1.45 ui-monospace,monospace}
 .catalog-outcome{display:block;color:var(--ink);font:500 13px/1.4 system-ui;margin-top:6px}
- .catalog-feature{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(105deg,#eef6ff 25%,#c0defd)}
-.dark .catalog-feature{background:linear-gradient(105deg,#172136 25%,#344579)}
-.catalog-feature:before{
- content:"";position:absolute;inset:0 0 0 auto;width:46%;z-index:-1;pointer-events:none;
- background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20160%2056%22%20shape-rendering%3D%22crispEdges%22%3E%0A%3Cpath%20fill%3D%22%23fff5c9%22%20d%3D%22M110%207h8v1h2v2h2v2h1v8h-1v2h-2v2h-2v1h-8v-1h-2v-2h-2v-2h-1v-8h1v-2h2V8h2z%22/%3E%0A%3Cpath%20fill%3D%22%23fff%22%20opacity%3D%22.8%22%20d%3D%22M75%2019h7v-2h4v-2h8v2h4v1h6v2H75zM117%2018h12v1h-12zM49%209h16v1H49zM137%208h10v1h-10z%22/%3E%0A%3Cpath%20fill%3D%22%23a4c5f4%22%20d%3D%22M0%2056V40h2V40h2V38h2V36h2V34h2V34h2V34h2V32h2V30h2V28h2V27h2V30h2V31h2V31h2V31h2V32h2V34h2V36h2V36h2V36h2V37h2V36h2V35h2V33h2V30h2V28h2V27h2V26h2V24h2V22h2V19h2V21h2V24h2V27h2V28h2V29h2V31h2V34h2V36h2V37h2V38h2V37h2V36h2V35h2V33h2V30h2V28h2V28h2V27h2V25h2V23h2V23h2V25h2V28h2V29h2V29h2V30h2V31h2V34h2V36h2V36h2V34h2V33h2V34h2V33h2V32h2V30h2V29h2V29h2V29h2V28h2V28h2V28h2V30h2V32h2V33h2V34h2V34h2V35h2V37h2V56Z%22/%3E%3Cpath%20fill%3D%22%23779fda%22%20d%3D%22M0%2056V45h2V44h2V43h2V42h2V42h2V42h2V42h2V41h2V39h2V39h2V39h2V41h2V41h2V40h2V41h2V42h2V44h2V44h2V43h2V43h2V45h2V45h2V44h2V41h2V40h2V39h2V39h2V38h2V36h2V34h2V33h2V35h2V37h2V37h2V37h2V38h2V40h2V41h2V42h2V41h2V42h2V42h2V43h2V42h2V41h2V40h2V40h2V40h2V40h2V38h2V37h2V38h2V41h2V42h2V42h2V42h2V43h2V45h2V47h2V47h2V47h2V46h2V46h2V45h2V44h2V42h2V40h2V39h2V39h2V38h2V36h2V35h2V35h2V35h2V35h2V34h2V33h2V32h2V33h2V33h2V56Z%22/%3E%3Cpath%20fill%3D%22%23507dbd%22%20d%3D%22M0%2056V51h2V50h2V48h2V48h2V49h2V49h2V48h2V47h2V47h2V48h2V48h2V48h2V47h2V47h2V49h2V50h2V50h2V49h2V49h2V50h2V52h2V51h2V50h2V48h2V48h2V49h2V48h2V47h2V45h2V45h2V45h2V46h2V46h2V46h2V46h2V48h2V49h2V49h2V49h2V49h2V50h2V51h2V51h2V50h2V50h2V50h2V52h2V52h2V52h2V51h2V51h2V52h2V52h2V51h2V49h2V48h2V48h2V49h2V48h2V46h2V45h2V46h2V47h2V47h2V47h2V46h2V47h2V48h2V49h2V48h2V47h2V47h2V47h2V47h2V45h2V43h2V42h2V43h2V43h2V41h2V56Z%22/%3E%3C/svg%3E") right bottom/cover no-repeat;
- mask-image:linear-gradient(90deg,transparent,#000 48%);
-}
-.dark .catalog-feature:before{filter:brightness(.68) saturate(.85) hue-rotate(15deg)}
-.catalog-feature .info,.catalog-feature p{max-width:58%}
-.catalog-feature .plus{margin-left:auto;color:var(--ink)}
-@media(max-width:800px){
- .catalog-feature:before{width:38%;opacity:.32}
- .catalog-feature .info,.catalog-feature p{max-width:none}
-}
+.catalog-feature{background:var(--soft)}
 .catalog-feature summary{padding:16px 13px}
 .catalog-feature strong{font-size:21px}
 .catalog-feature .catalog-index{color:var(--blue)}
@@ -168,13 +141,19 @@ h2 .pixel-mark{display:inline-block;width:.78em;height:.78em;color:var(--blue);m
 
 .project-links{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 16px;vertical-align:middle;margin:4px 0 0}
 .project-links a{display:inline-flex;align-items:center;gap:5px;color:var(--blue);font-size:13px;font-weight:500;line-height:1.3;min-height:28px;white-space:nowrap}
+.short-label{display:none}
 .project-links svg{width:15px;height:15px}
 .project-links a:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:3px}
 @media(hover:hover){.project-links a:hover{text-decoration:underline;text-underline-offset:3px}}
 .catalog-grid .project-links{display:flex;margin:5px 0 0}
 @media(min-width:681px){
-.catalog-grid .info{display:flex;flex-direction:column;align-items:flex-start;min-height:var(--row-height,0)}
-.catalog-grid .project-links{margin-top:auto;padding-top:5px}
+.catalog-grid .info{display:grid;grid-template-columns:1fr auto;align-content:start;align-items:center;column-gap:6px;min-height:var(--row-height,0)}
+.catalog-grid .info strong{grid-area:1/1;min-height:26px}
+.catalog-grid .project-links{grid-area:1/2;margin:0}
+.catalog-grid .project-links a{min-height:26px}
+.catalog-grid .info small,.catalog-grid .catalog-outcome{grid-column:1/-1}
+.catalog-grid .long-label{display:none}
+.catalog-grid .short-label{display:inline}
 }
 @media(max-width:680px){.project-links,.catalog-grid .project-links{display:flex;gap:0 14px;margin:6px 0 -6px}
 .project-links a{min-height:38px}}
@@ -313,11 +292,11 @@ function projectSubtitle(label){
 const [description,role]=label.split(' · ')
 return '<span class="project-desc">'+description+'</span>'+(role?'<span class="project-role">'+role+'</span>':'')
 }
-function projectLinks(j,name){
+function projectLinks(j,name,compact=false){
 const sites={0:'https://runonet.com/',1:'https://odys.moscow/'}
 const bots={0:'runovpnbot',3:'fortesboostbot',4:'taskfoxaibot'}
 if(!sites[j]&&!bots[j])return ''
-const link=(url,label,symbol)=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer" aria-label="'+name+' · '+label+'">'+symbol+label+'</a>'
+const link=(url,label,symbol)=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer" aria-label="'+name+' · '+label+'">'+symbol+(compact?'<span class="long-label">'+label+'</span><span class="short-label">'+(bots[j]?t('Бот','Bot'):label)+'</span>':label)+'</a>'
 const globe=icon('M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2C6 7 6 17 12 22 18 17 18 7 12 2Z')
 let links=''
 if(sites[j])links+=link(sites[j],t('Сайт','Website'),globe)
@@ -327,14 +306,14 @@ return '<span class="project-links">'+links+'</span>'
 function projectCatalog(projects){
 const sections=t(['Сервисы','Студия и исследования','Кейсы'],['Services','Studio & research','Case studies'])
 const outcomes=t([
-'Запустил сервис с нуля и рассчитал юнит-экономику.','С командой создаю ролики от первой идеи до финального монтажа.','Симуляция сделок с учётом комиссий.','Разработал алгоритм оптимизации игрового трафика для снижения задержки в мобильных играх.','Обучал алгоритм отличать поручения от обычных сообщений.','Автоматизировал продажу цифровых товаров.','Предложил концепцию продукта для Сбера.','Спроектировали модель университета будущего.'
+'Запустил сервис с нуля и рассчитал юнит-экономику.','С командой делаю ролики от идеи до монтажа.','Моделирую сделки с учётом комиссий.','Разработал алгоритм для снижения задержки в играх.','Обучал алгоритм отличать поручения от обычных сообщений.','Автоматизировал продажу цифровых товаров.','Предложил концепцию продукта для Сбера.','Спроектировали модель университета будущего.'
 ],[
-'Launched the service and worked out the unit economics.','My team and I produce videos from concept to final cut.','Trade simulation with fees included.','I developed a routing algorithm designed to reduce latency in mobile games.','I trained the algorithm to distinguish tasks from everyday messages.','Automated digital goods sales.','Proposed a product concept for Sber.','Designed a model for a university of the future.'
+'Launched the service and worked out the unit economics.','We produce videos from idea to final cut.','Trade simulation with fees included.','I designed an algorithm to reduce lag in games.','I trained the algorithm to distinguish tasks from everyday messages.','I automated digital sales in my FunPay store.','Proposed a product concept for Sber.','Designed a model for a university of the future.'
 ])
 let k=0
 const card=(j,featured=false)=>{
 const [name,subtitle,description]=projects[j]
-return '<details class="catalog-card'+(featured?' catalog-feature':'')+'"><summary><span class="catalog-index" aria-hidden="true">'+String(++k).padStart(2,'0')+'</span><span class="info"><strong>'+name+brand(j)+'</strong><small>'+projectSubtitle(subtitle)+'</small><span class="catalog-outcome">'+outcomes[j]+'</span>'+projectLinks(j,name)+'</span>'+icon('M5 12h14M12 5v14','plus')+'</summary><p>'+description+'</p></details>'
+return '<details class="catalog-card'+(featured?' catalog-feature':'')+'"><summary><span class="catalog-index" aria-hidden="true">'+String(++k).padStart(2,'0')+'</span><span class="info"><strong>'+name+brand(j)+'</strong><small>'+projectSubtitle(subtitle)+'</small><span class="catalog-outcome">'+outcomes[j]+'</span>'+projectLinks(j,name,!featured)+'</span>'+icon('M5 12h14M12 5v14','plus')+'</summary><p>'+description+'</p></details>'
 }
 return '<div class="project-catalog">'+card(0,true)+[[3,4,5],[1,2],[6,7]].map((ids,index)=>'<section class="catalog-group"><h3>'+sections[index]+'</h3><div class="catalog-grid">'+ids.map(j=>card(j)).join('')+'</div></section>').join('')+'</div>'
 }
