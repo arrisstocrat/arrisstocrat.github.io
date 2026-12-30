@@ -147,11 +147,41 @@ h2 .pixel-mark{display:inline-block;width:.78em;height:.78em;color:var(--blue);m
 .catalog-grid .project-links{display:flex;margin:5px 0 0}
 @media(max-width:680px){.project-links,.catalog-grid .project-links{display:flex;gap:0 14px;margin:6px 0 -6px}
 .project-links a{min-height:38px}}
+@media(min-width:960px){
+body{width:min(1120px,88%);--gutter:clamp(40px,5vw,78px)}
+body.dark{--paper:#101217;--soft:#191d25;--rule:#292e39}
+.dark #sky{display:none}
+body:not(.dark) #sky:after{background:linear-gradient(90deg,transparent 0,var(--paper) max(6%,50% - 560px),var(--paper) min(94%,50% + 560px),transparent 100%);opacity:1}body:not(.dark) #sky{opacity:.42}
+#sky .float{display:none}
+body:not(.dark) .scene .float{display:block;position:absolute;top:13%;left:9%;width:38px;height:auto;animation:bob 8s ease-in-out infinite;pointer-events:none}
+.hero{display:grid;grid-template-columns:1fr 1.48fr;grid-template-rows:auto auto auto;align-content:center;column-gap:var(--gutter);margin:22px 0 32px}
+.line{display:contents}
+.hero h1{grid-column:1;grid-row:1;font-size:clamp(35px,3.45vw,48px);letter-spacing:-.035em;font-weight:600;align-self:end}
+.hero #intro{grid-column:1;grid-row:2;color:var(--gray);margin:14px 0 22px;line-height:1.5;font-size:clamp(16px,1.34vw,18px)}
+.hero .actions{grid-column:1;grid-row:3;align-self:start}
+.hero .scene{grid-column:2;grid-row:1/4;min-height:246px;align-self:stretch}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:53% 50%}
+nav{width:100%;margin:0;gap:32px;border:0;border-bottom:1px solid var(--rule);background:none;padding:0;border-radius:0}
+nav button,nav button[aria-pressed=true]{background:none;box-shadow:none;border-radius:0;padding:14px 0;font-size:16px}
+nav button[aria-pressed=true]{color:var(--ink)}
+nav #bar{display:block}
+.overview{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:var(--gutter);align-items:start}
+.overview>section{min-width:0}
+.overview .row>svg{margin:0 3px 0 0;width:20px;height:20px}
+.overview .row{gap:12px;padding:15px 0}
+.project-rail summary{padding:16px 0}
+.project-rail .project-links{margin-top:6px}
+.project-rail .project-links a{font-size:14px}
+.catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.catalog-grid:has(>details:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+main>.row{max-width:760px}
+#up{right:max(6px,calc(50% - 625px))}
+}
 </style><div id="sky" aria-hidden="true"></div>
 <header><svg class="mark" viewBox="0 0 37 28" fill="currentColor"><path d="M0 2h12v5H9v14h3v5H0v-5h3V7H0zM15 2h6v5h4v5h4v5h2V2h6v24h-6v-4h-5v-5h-4v-5h-1v14h-6z"/></svg><div class="actions"><button id="lang">EN</button><button id="theme"></button></div></header>
-<div class="scene" aria-hidden="true"><canvas width="400" height="100" aria-hidden="true"></canvas></div>
+<div class="hero"><div class="scene" aria-hidden="true"><canvas width="400" height="100" aria-hidden="true"></canvas></div>
 <div class="line"><h1></h1><div class="actions"><a class="btn primary" href="https://t.me/arrisstocrat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 10.8 20.6 3q2-.7 1.6 1.6l-3.1 15q-.3 2-2.2.9l-7-5.2 8-7.5q.7-.8-.4-.3l-10 6.2-5.4-1.6q-1.8-.6-.1-1.3"/></svg>Telegram</a><a class="btn square" id="mail" href="mailto:i9160652321@gmail.com"></a></div></div>
-<p id="intro"></p><nav></nav><main></main><footer><span></span><button id="up"><svg viewBox="0 0 42 42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="21" cy="21" r="19" stroke="var(--rule)"/><circle id="progress" cx="21" cy="21" r="19" stroke="var(--blue)" pathLength="100" stroke-dasharray="100" transform="rotate(-90 21 21)"/><path d="M21 29V13m-7 7 7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></footer>
+<p id="intro"></p></div><nav></nav><main></main><footer><span></span><button id="up"><svg viewBox="0 0 42 42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="21" cy="21" r="19" stroke="var(--rule)"/><circle id="progress" cx="21" cy="21" r="19" stroke="var(--blue)" pathLength="100" stroke-dasharray="100" transform="rotate(-90 21 21)"/><path d="M21 29V13m-7 7 7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></footer>
 <script>
 const c=document.querySelector('canvas'),g=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)')
 let paused=still.matches,frame=0,night=false
@@ -288,14 +318,16 @@ let awards=t([
 let schools=t([['Лицей НИУ ВШЭ','Учусь в 10 классе. Больше всего меня интересуют экономика и финансы.'],['CU Junior BA','Прошёл трёхмесячную программу по бизнес-аналитике в Центральном университете.'],['Где я учился раньше','Школа № 444, гимназия № 1514, Лицей на Донской и школа при мехмате МГУ.']],[['HSE Lyceum','I’m in grade 10, with a focus on economics and finance.'],['CU Junior BA','Completed a three-month business analytics programme at Central University.'],['Previous schools','School No. 444, Gymnasium No. 1514, Donskoy Lyceum and the school at Moscow State University’s Faculty of Mechanics and Mathematics.']])
 let rows=(arr,d)=>arr.map(([a,b])=>'<div class="row">'+(d?icon(d):'')+'<div><strong>'+a+'</strong><small>'+b+'</small></div></div>').join('')
 let h=(s,key)=>'<h2>'+(key?pixelMark(key):'')+s+'</h2>',html=''
+if(!i)html+='<div class="overview"><section>'
 if(i<2){
 const cards=projects.slice(0,i?projects.length:3).map(([a,b,z],j)=>'<details><summary><span class="info"><strong>'+a+brand(j)+'</strong><small>'+projectSubtitle(b)+'</small>'+projectLinks(j,a)+'</span>'+icon('M5 12h14M12 5v14','plus')+'</summary><p>'+z+'</p></details>').join('')
 html+=i?h(t('Проекты','Projects'),'projects')+projectCatalog(projects):'<div class="project-heading"><h2 id="featured-projects">'+pixelMark('projects')+t('Проекты','Projects')+'</h2></div><div class="project-rail" role="region" aria-labelledby="featured-projects">'+cards+'</div>'
 }
 if(!i)html+='<button style="color:var(--blue);font-size:15px;margin-top:8px" onclick="selectTab(1);document.querySelector(\'nav\').scrollIntoView()">'+t('Все 8 проектов →','All 8 projects →')+'</button>'
-if(!i)html+=skillSection()
+if(!i)html+=skillSection()+'</section><section>'
 if(!i||i===2)html+=h(t('Достижения','Achievements'),'awards')+rows(awards,award)
 if(!i)html+=h(t('Образование','Education'),'education')+rows(schools,book)
+if(!i)html+='</section></div>'
 $('main').innerHTML=html;if(!paused)$('main').animate([{opacity:.3,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.22,1,.36,1)'})
 }
 const projectAnimations=new WeakMap()
