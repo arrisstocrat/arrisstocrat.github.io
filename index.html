@@ -179,6 +179,13 @@ nav #bar{display:block}
 main>.row{max-width:760px}
 #up{right:max(6px,calc(50% - 590px))}
 }
+
+.highlights{margin:0;padding:0;list-style:none}
+.highlights li{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;padding:14px 0}
+.highlights li+li{border-top:1px solid var(--rule)}
+.highlights span{font-size:15px;color:var(--gray)}
+.more-awards{font-size:15px;color:var(--blue);margin-top:8px}
+@media(max-width:680px){.highlights li{display:grid;gap:3px;padding:12px 0}.highlights strong{font-size:16px}.highlights span{font-size:14px}}
 </style><div id="sky" aria-hidden="true"></div>
 <header><svg class="mark" viewBox="0 0 37 28" fill="currentColor"><path d="M0 2h12v5H9v14h3v5H0v-5h3V7H0zM15 2h6v5h4v5h4v5h2V2h6v24h-6v-4h-5v-5h-4v-5h-1v14h-6z"/></svg><div class="actions"><button id="lang">EN</button><button id="theme"></button></div></header>
 <div class="hero"><div class="scene" aria-hidden="true"><canvas width="400" height="100" aria-hidden="true"></canvas></div>
@@ -304,7 +311,7 @@ function selectTab(i){
 tab=i
 document.querySelectorAll('nav button').forEach((a,j)=>a.setAttribute('aria-pressed',j===i));position()
 let projects=[
-['RunoVPN',t('Собственная VPN-сеть · Основатель и тимлид','VPN service · Founder and team lead'),t('Запустил сервис с нуля. Рассчитал юнит-экономику и составил план развития продукта. Руковожу командой из 11 человек, в том числе четырьмя специалистами по соцсетям.','I launched the service, worked out the unit economics and built the product roadmap. I lead a team of 11, including four social media specialists.')],
+['RunoVPN',t('Собственная VPN-сеть · Основатель, команда из 11 человек','VPN service · Founder, team of 11'),t('Запустил сервис с нуля. Рассчитал юнит-экономику и составил план развития продукта. Собрал команду из четырёх специалистов для продвижения в соцсетях.','I launched the service, worked out the unit economics and built the product roadmap. I built a four-person social media team.')],
 ['ODYS Studio',t('AI-продакшен · Основатель','Full-service AI production · Founder'),t('Отвечаю за стратегию студии и поиск клиентов. Для презентации офиса Remain в Amber Plaza я придумал концепцию и написал сценарий, а команда собрала ролик по материалам площадки.','I lead strategy and client outreach. For a video showcasing Remain’s office at Amber Plaza, I developed the concept and wrote the script. Our team produced the video using footage of the space.')],
 ['HYDRA',t('Торговый бот · Polymarket','Trading bot · Polymarket'),t('Тестирую торговые стратегии на исторических данных и виртуальном счёте. Бот собирает котировки и моделирует сделки с учётом комиссий.','I test strategies on historical data and in paper trading. The bot collects quotes and simulates trades with fees included.')],
 ['FORTES Boost',t('Ускоритель мобильных игр · Telegram Mini App','Mobile game accelerator · Telegram Mini App'),t('Разработал мини-приложение, где игрок выбирает игру и сервер для подключения. Добавил управление подпиской и отдельного бота поддержки.','I built a mini app where players choose a game and server. I added subscription management and a dedicated support bot.')],
@@ -326,11 +333,16 @@ const cards=projects.slice(0,i?projects.length:3).map(([a,b,z],j)=>'<details><su
 html+=i?h(t('Проекты','Projects'),'projects')+projectCatalog(projects):'<div class="project-heading"><h2 id="featured-projects">'+pixelMark('projects')+t('Проекты','Projects')+'</h2></div><div class="project-rail" role="region" aria-labelledby="featured-projects">'+cards+'</div>'
 }
 if(!i)html+='<button style="color:var(--blue);font-size:15px;margin-top:8px" onclick="selectTab(1);document.querySelector(\'nav\').scrollIntoView()">'+t('Все 8 проектов →','All 8 projects →')+'</button>'
-if(!i)html+=skillSection()
+if(!i){
+const wins=t(['Абсолютный победитель за 8 класс, призёр за 9-й','40% стоимости обучения','Финалист'],['Overall winner in grade 8, prizewinner in grade 9','40% of tuition','Finalist'])
+html+=skillSection()+h(t('Достижения','Achievements'),'awards')+'<ul class="highlights">'+[0,1,3].map((n,k)=>'<li><strong>'+awards[n][0]+'</strong><span>'+wins[k]+'</span></li>').join('')+'</ul><button class="more-awards">'+t('Все достижения и образование →','All achievements and education →')+'</button>'
+}
 if(i===2)html+=h(t('Достижения','Achievements'),'awards')+rows(awards,award)
 if(i===2)html+=h(t('Образование','Education'),'education')+rows(schools,book)
 
-$('main').innerHTML=html;if(!paused)$('main').animate([{opacity:.3,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.22,1,.36,1)'})
+$('main').innerHTML=html
+if(!i)$('.more-awards').onclick=()=>{selectTab(2);$('nav').scrollIntoView();$('nav button[aria-pressed=true]').focus({preventScroll:true})}
+if(!paused)$('main').animate([{opacity:.3,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.22,1,.36,1)'})
 }
 const projectAnimations=new WeakMap()
 $('main').addEventListener('click',event=>{
